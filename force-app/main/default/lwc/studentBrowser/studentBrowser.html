@@ -2,7 +2,11 @@
     <c-student-browser-form></c-student-browser-form>
     <lightning-tabset variant="scoped">
         <lightning-tab label="Gallery">
-            <h1>Student tiles will go here</h1>
+             <h1>Student tiles will go here</h1>
+            <c-student-tile is-selected="true"></c-student-tile>
+            <!-- in both the case it will pass true  -->
+                       <!-- <c-student-tile is-selected></c-student-tile> -->
+
         </lightning-tab>
         <lightning-tab label="Grid">
             <h1>student info in tabular format will go here</h1>

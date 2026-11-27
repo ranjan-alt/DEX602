@@ -2,3 +2,38 @@ StudentBrowser
         studentBrowserForm
         studentTiles
             studentTile
+
+
+Press Option + Command + B (⌥ + ⌘ + B) on your Mac keyboard. to close the sidebar copilot 
+
+learn these important concept of salesforce lwc
+
+ isSelected:false ------>>type--boolean -- default type is private, 
+ @api isSelected: false
+    // api decorator is used for making a property public when isExposed is false, when true it is global
+    //vimp all properties are reactive except objects and arrays  means whenever you change its value it is going to trigger the rerending of the template
+    // also every component has a tempalate
+    // so in order to make the arrays and objects reacative use @track decorator
+
+    example refer class 1  5th video
+
+
+    import { LightningElement, track } from 'lwc';
+
+export default class PropsDemo extends LightningElement {
+    counter = 3;
+
+    myUntrackedIDs = [1,2,3];
+
+    @track myTrackedIDs = [1,2,3];
+
+    handleChangeUntracked() {
+        this.counter++; //4
+        this.myUntrackedIDs.push(this.counter); //1,2,3,4 yahan ka 4 show nahi hoga 
+    }
+
+    handleChangeTracked() {
+        this.counter++; //5
+        this.myTrackedIDs.push(this.counter); //1,2,3,5 triggers ui update since 4 is there which we cannot see
+    }
+}
