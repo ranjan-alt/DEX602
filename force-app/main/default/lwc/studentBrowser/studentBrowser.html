@@ -3,7 +3,10 @@
     <lightning-tabset variant="scoped">
         <lightning-tab label="Gallery">
              <h1>Student tiles will go here</h1>
-            <c-student-tile is-selected="true"></c-student-tile>
+             <c-student-tiles student-list={studentList} ></c-student-tiles>
+
+             <!-- we have moved to studentTiles which is parent of studentTile and the main parent is studentBrowser  -->
+            <!-- <c-student-tile is-selected="true"></c-student-tile> -->
             <!-- in both the case it will pass true  -->
                        <!-- <c-student-tile is-selected></c-student-tile> -->
 
@@ -12,4 +15,4 @@
             <h1>student info in tabular format will go here</h1>
         </lightning-tab>
     </lightning-tabset>
-</template>
+</template> 

@@ -1,0 +1,63 @@
+lifecycle hooks or lifecycle functions
+example
+1-constructor ----> this is used for initialization
+2-constructor(){
+    super()     ---->>> to create a chain of protoype we use super call
+}
+
+3-important api properties are not accessible 
+4-when loading the component first thing is loaded is constructor
+5- connectedCallback or componentDidMount or useEffect --- it is going to insert the value in dom and executes multiple times if you dont stop the logic 
+6-  this connectedCallback fetch data automatically , subscribe to event
+7 render() perfomrs complex task -- templateOne templateTwo
+like conditionaly render the template 
+8- renderCallback() --- triggered when all items are rendered in the UI 
+example 
+call third party js library
+or send and email when everything is rendered
+disconnectedCallback    --- disconnects items from dom, unsubscribe
+errorCallback() -- capture the error of the descendents component
+
+
+connectedCallback or useEffect
+isTrue = false;
+if(this.isTrue){
+    return;
+}this.isTrue = true;
+
+
+renderedCallback or componentDidUpdate or useEffect fires after every render(top down from child to parent)
+Never mutate reactive state here unconditionally or you ll trigger and infinite loop
+logic goes here
+
+important 
+LWC Lifecycle Methods vs. React Class Components & Modern Hooks
+
+
+
+import { LightningElement } from 'lwc';
+
+export default class StudentBrowser extends LightningElement {
+    // what we are doing here ?? we are convrerting an array into ab object using map method
+    constructor() {
+    super();
+    const studentNames = ['Rad', 'Stuart', 'Andres', 'Rahul', 'Amit', 'Simon'];
+    this.studentList = studentNames.map((studentName, index) => {
+        return {
+            'sobjectType': 'Contact',
+            'Name': studentName,
+            'PhotoUrl': '/services/images/photo/00380FakePictId',
+            'Id': index
+        };
+    });
+}
+}
+
+
+what is html directive ??
+
+student={firstName="ranjan", lastName ="kumar"}
+if i write 
+student.firstName="nitin"; this will not work on ui
+but if i do the reassignment it willl work
+like this.student={firstName="nitin", lastName:"pandey"}

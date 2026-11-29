@@ -1,0 +1,5 @@
+<template>
+    <template for:each={studentList} for:item="studentInfo">
+        <c-student-tile key={studentInfo.Id} is-selected student={studentInfo}></c-student-tile> 
+    </template>
+</template>

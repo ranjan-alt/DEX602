@@ -11,7 +11,7 @@ export default class StudentTile extends LightningElement {
     // also every component has a tempalate
     // so in order to make the arrays and objects reacative use @track decorator
 
-    @api student={Name:"ranjan",photoUrl:""};
+    @api student={Name:"ranjan",photoUrl:"/services/images/photo/00380FakePictId"};
 
 
     //getter function 
