@@ -5,7 +5,36 @@
                 <h1 class="crazycomic">
                     Student filters will go here
                 </h1>
-            </div>
+                <lightning-layout horizontal-align="center"> 
+                    <lightning-layout-item size="4" padding="around-small">
+ <lightning-combobox
+            name="instructors"
+            label="instructors"
+            value={selectedInstructorId}
+            placeholder="Select any instructor"
+            options={instructors}
+            onchange={onInstructorChange} >
+            </lightning-combobox>
+                    </lightning-layout-item>
+            
+              <lightning-layout-item size="4" padding="around-small">
+     <lightning-combobox
+            name="deliveries"
+            label="Status"
+            value={selectedDeliveries}
+            placeholder="Select any delivery"
+            options={deliveries}
+            onchange={onDeliveryChange} >
+        </lightning-combobox>
+
+              </lightning-layout-item>
+              <lightning-layout-item size="4" padding="around-small">
+                    <lightning-button label="create new Delievry" onclick={createNewDelievry} variant="brand">
+
+                    </lightning-button>
+              </lightning-layout-item>
+                </lightning-layout>
+        </div>
         </lightning-card>
     </div>
 </template>

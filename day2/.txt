@@ -142,3 +142,9 @@ liay apex use krna hota hai uske liay cls bante hain and uske andar auraenbaled 
    now we will learn about navigation service 
    https://app-ruby-9010-dev-ed.scratch.lightning.force.com/lightning/o/Contact/list?filterName=__Recent
    this is page refence object 
+    learn about navigation mixin
+
+
+now we will learn about filters
+lwc combobox
+lightning-layout is use to create a 12 coulmn grid system
