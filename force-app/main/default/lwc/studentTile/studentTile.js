@@ -12,7 +12,12 @@ export default class StudentTile extends LightningElement {
     // so in order to make the arrays and objects reacative use @track decorator
 
     @api student={Name:"ranjan",photoUrl:"/services/images/photo/00380FakePictId"};
+    //shuru me ye wala object set hota hai @api lagne se student property public ban jati hai 
+    // Iska matlab hai ki agar bahar (parent component) se koi data nahi aata, toh fallback ke taur par "ranjan" use karo.
 
+    connectedCallback(){
+        console.log("studentTile connected",JSON.stringify(this.student))
+    }
 
     //getter function 
     get tileSelected(){
@@ -21,7 +26,8 @@ export default class StudentTile extends LightningElement {
 
 
     studentClick(){
-        console.log("selected student is ", this.student.Name)
+        alert(`student clicked,${this.student.Name}`);
+        console.log(`selected student is , ${this.student.Name}`)
     }
 
 }

@@ -61,3 +61,41 @@ if i write
 student.firstName="nitin"; this will not work on ui
 but if i do the reassignment it willl work
 like this.student={firstName="nitin", lastName:"pandey"}
+
+
+mind map 
+studentBrowser.js me data hai apna jo ki parent hai 
+studentTiles me we have called this  @api studentList=[];   // recive values from studentBrowser
+studentTile jo child component hai usme sara operations hai data ka and connectedCallback jisko useEffect bolte hai usme console kr k sara data dekh sakte hain
+
+Sabse pehle Parent (StudentBrowser) ka constructor() chalega (kyunki tree mein sabse upar wahi hai).
+Phir StudentTiles (middle parent) ka constructor() chalega.
+Phir Child (StudentTile) ka constructor() chalega — lekin is moment par StudentTile ke constructor() mein @api student ki value abhi bhi default "ranjan" hi rahegi (kyunki parent ka data constructor() ke baad assign hota hai).
+Uske baad Child ka connectedCallback() chalega — aur yahan par aapko parent se aaya asli data (Rad, Stuart, Andres...) milega.
+
+
+2. Sirf 4 Cheezein Yaad Rakho — Poora LWC Khatam!
+Aapko LWC ke poore lifecycle se darne ki zaroorat nahi hai. 
+95% real-world projects mein sirf ye 4 cheezein use hoti hain:
+Variable banao -->studentList = []; (React ka useState)
+Parent se data lena hai--> @api student; (React ka props)
+Component load hote hi kuch chalana hai --> connectedCallback() { ... } (React ka useEffect(..., []))
+Kisi value ko calculate karke dikhana hai--> get tileSelected() { ... } (React ka useMemo)
+
+
+
+3- Reactive ka simple matlab hai "automatic reaction" 
+— jaise hi data (variable ki value) change ho, 
+us par dependent UI ya function khud-ba-khud re-run / update ho jaye, 
+bina aapko manually refresh ya dobara call kiye.
+
+@AuraEnabled Kya Hota Hai? (API Route Expose Karna)
+By default, Apex class ke methods private/internal hote hain — frontend (LWC) unhe directly call nahi kar sakta.
+
+Jaise hi aap kisi Apex method ke upar @AuraEnabled lagate ho, 
+woh method LWC ke liye public API endpoint ban jaata hai 
+(bilkul waise hi jaise Express mein app.get('/api/students', getStudents) 
+likh kar ek function ko frontend ke liye expose karte hain).
+
+Rule: LWC se call hone wala Apex method hamesha public static hona chahiye 
+aur uske upar @AuraEnabled likha hona chahiye.
