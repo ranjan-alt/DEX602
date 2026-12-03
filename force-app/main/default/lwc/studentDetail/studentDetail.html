@@ -1,0 +1,28 @@
+<template>
+    <!-- TODO #7: Use the cardTitle getter to display a dynamic title for the lightning-card -->
+    <lightning-card title={cardTitle}>
+        <!-- this means if wire service returns error then this block will render  -->
+        <template lwc:if={wiredStudent.error}>
+            <div class="slds-var-p-horizontal_medium">
+                <!-- <c-error-panel type="inlineMessage" errors={wiredStudent.error}></c-error-panel> -->
+                  <p>Error loading student details.</p>
+            </div>
+        </template>
+        <!-- this means if wire service returns data then this block will render -->
+        <template lwc:if={wiredStudent.data}>
+            <lightning-button slot="actions" label="GoToRecord" variant="brand" onclick={goToRecord}></lightning-button>
+            <div class="slds-var-p-horizontal_medium">
+                <!-- this will be filled out during the lab -->
+                 Email:
+                 <lightning-formatted-email value={email}></lightning-formatted-email> <br/>
+                 phone :
+                 <lightning-formatted-phone value={phone}></lightning-formatted-phone><br/>
+                 <lightning-formatted-text value={description}></lightning-formatted-text>
+            </div>
+        </template>
+    </lightning-card>
+</template>
+
+
+
+<!-- ab name kahan gya wo cardtitle me hai  jiska function bnaya tha getCardTitle -->

@@ -99,3 +99,46 @@ likh kar ek function ko frontend ke liye expose karte hain).
 
 Rule: LWC se call hone wala Apex method hamesha public static hona chahiye 
 aur uske upar @AuraEnabled likha hona chahiye.
+
+@wire
+abhi git pe wire service done kar k samjha 
+wire kaise kam krta hai 
+
+now next we will understand how to getRecord by using wire updater 
+
+important part 
+teacher bola import { getRecord, getFieldValue, getFieldDisplayValue } from 'lightning/uiRecordApi';
+
+ye module hai this module is part of lds and it has many functions like create record uodate record delete record ab ye kya hai bhai ?
+answer 
+MERN stack se compare karein toh abhi tak aapne StudentBrowser.cls mein Apex controller + SOQL likha tha — bilkul waise jaise Node.js/Express mein aap custom REST API route (/api/students) aur Mongoose query likhte hain.
+LDS (lightning/uiRecordApi) ka matlab hai: Bina ek bhi line Apex backend code likhe, seedha JavaScript se Salesforce database par CRUD (Create, Read, Update, Delete) operations karna
+
+agr mind map banana ho toh 
+
+lds and apex is the way to call intract with salesforce 
+
+lds me mdoules hote hain jisme bina koi backend likhe hum backend call kr sakte hain lekin complex operation k 
+liay apex use krna hota hai uske liay cls bante hain and uske andar auraenbaled krte hain
+@wire khud data nahi lata — @wire bas ek calling mechanism (pipe) hai jo LDS ya Apex kisi ko bhi call kar sakta hai!
+
+               [ LWC Frontend ↔ Salesforce Database ]
+                                 │
+          ┌──────────────────────┴──────────────────────┐
+          ▼                                             ▼
+ 1. LDS (No Backend Code)                      2. APEX (Custom Backend .cls)
+ ─────────────────────────                     ─────────────────────────────
+ • Single record CRUD / Picklists              • Complex SOQL (WHERE, Joins)
+ • Built-in caching & security                 • Bulk DML / Custom Business Logic
+          │                                             │
+    ┌─────┴─────┐                                 ┌─────┴───────────┐
+    ▼           ▼                                 ▼                 ▼
+ Base Tags   JS Modules                 @AuraEnabled(cacheable=true)  @AuraEnabled
+ (HTML)      (lightning/ui*Api)         ──────────────────────────  ────────────
+ • record-   • uiRecordApi (getRecord)  • Read / Query (GET)        • Write / DML
+   view-form • uiObjectInfoApi          • Used with @wire           • Imperative Call
+
+
+   now we will learn about navigation service 
+   https://app-ruby-9010-dev-ed.scratch.lightning.force.com/lightning/o/Contact/list?filterName=__Recent
+   this is page refence object 
