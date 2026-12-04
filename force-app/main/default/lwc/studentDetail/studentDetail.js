@@ -15,7 +15,7 @@ const fields = [FIELD_NAME, FIELD_Description, FIELD_Email, FIELD_Phone];
 export default class StudentDetail extends NavigationMixin(LightningElement)  {
     // TODO #3: locate a valid Contact ID in your scratch org and store it in the studentId property.
     // Example: studentId = '003S000001SBAXEIA5';
-    studentId = '003JX00001Dthz6YAB';
+    studentId = '003QI00000tY1q5YAC';
 
     // TODO #4: use wire service to call getRecord, passing in our studentId and array of fields.
     //          Store the result in a property named wiredStudent.
