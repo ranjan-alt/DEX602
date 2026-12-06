@@ -1,0 +1,20 @@
+<template>
+    <lightning-card title="student Form">
+        <lightning-input label="Student Name" value={studentName} onchange={handleNameChange}></lightning-input>
+        <lightning-combobox label="select course" value={selectedCourse} options={courseOptions} onchange={handleCourseChange}></lightning-combobox>
+        <lightning-button label="Add to list" variant="brand" onclick={handleAddStudent}></lightning-button>
+
+        <template lwc:if={selectedStudent}>
+    <p>Selected Student in parent : {selectedStudent.LastName} - {selectedStudent.Description}</p>        </template>
+
+        <template lwc:if={studentList}>
+            <template for:each={studentList} for:item="stu">
+                <c-practice-child
+                    key={stu.Id}
+                    student={stu}
+                    onselectstudent={handleStudentSelect}>
+                </c-practice-child>
+            </template>
+        </template>
+    </lightning-card>
+</template>
